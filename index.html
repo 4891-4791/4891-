@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S_F_Clock_V2</title>
+    <style>
+        :root {
+            --bg-color: black;
+            --text-color: white;
+            --fatal-color: #800000;
+            --font-main: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; 
+            min-height: 100vh;
+            margin: 0;
+            font-family: var(--font-main);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #clock-wrapper {
+            position: relative;
+
+            width: 70vmin; 
+            height: 70vmin;
+            max-width: 400px; 
+            max-height: 400px;
+            margin: 40px auto; 
+        }
+
+        #clock-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border: 8px solid var(--text-color);
+            border-radius: 50%;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            background-color: var(--text-color);
+            transform-origin: bottom;
+            transform: translateX(-50%) rotate(0deg);
+            z-index: 10;
+        }
+
+        .hour-hand { width: 1.5%; height: 25%; border-radius: 4px; }
+        .min-hand { width: 1%; height: 35%; border-radius: 4px; }
+        .sec-hand { width: 0.5%; height: 40%; background-color: #ccc; border-radius: 2px; }
+
+        .center-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3%;
+            height: 3%;
+            background-color: var(--text-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 11;
+        }
+
+        .number {
+            position: absolute;
+            width: 10%;
+            height: 10%;
+            font-size: 4vmin; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        @media (min-width: 768px) {
+            .number { font-size: 24px; }
+        }
+
+        
+        .n1 { top: 7%; right: 26%; }  
+        .n2 { top: 26%; right: 7%; }  
+        .n3 { top: 50%; right: 2%; transform: translateY(-50%); } 
+        .n4 { bottom: 26%; right: 7%; } 
+        .n5 { bottom: 7%; right: 26%; } 
+        .n6 { bottom: 2%; left: 50%; transform: translateX(-50%); } 
+        .n7 { bottom: 7%; left: 26%; }
+        .n8 { bottom: 26%; left: 7%; }
+        .n9 { top: 50%; left: 2%; transform: translateY(-50%); }
+        .n10 { top: 26%; left: 7%; }
+        .n11 { top: 7%; left: 26%; }
+        .n12 { top: 2%; left: 50%; transform: translateX(-50%); }
+
+        #timer-container {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        #timer-label {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        #timer {
+            font-size: 6vmin; 
+            letter-spacing: 1px;
+            white-space: nowrap; 
+        }
+
+        @media (min-width: 768px) {
+            #timer { font-size: 32px; letter-spacing: 2px; }
+        }
+
+        .data-table {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .date-row {
+            margin: 15px 0;
+            font-size: 3.5vmin; 
+            color: #ccc;
+            line-height: 1.4;
+            word-wrap: break-word; 
+        }
+
+        @media (min-width: 768px) {
+            .date-row { font-size: 16px; }
+        }
+
+        .fatal { color: var(--fatal-color); font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="clock-wrapper">
+        <div id="clock-container">
+            <div class="number n12">II</div>
+            <div class="number n1">III</div>
+            <div class="number n2">IV</div>
+            <div class="number n3">V</div>
+            <div class="number n4">VI</div>
+            <div class="number n5">VII</div>
+            <div class="number n6">VIII</div>
+            <div class="number n7">IX</div>
+            <div class="number n8">X</div>
+            <div class="number n9">XI</div>
+            <div class="number n10">XII</div>
+            <div class="number n11">I</div>
+
+            <div class="hand hour-hand" id="hour"></div>
+            <div class="hand min-hand" id="min"></div>
+            <div class="hand sec-hand" id="sec"></div>
+            <div class="center-dot"></div>
+        </div>
+    </div>
+
+    <div id="timer-container">
+        <div id="timer-label">ОСТАЛОСЬ:</div>
+        <div id="timer">000:00:00:00</div>
+    </div>
+
+    <div class="data-table">
+        <div class="date-row">21 45 36 32 64 12 23 33 21 2026</div>
+        <div class="date-row fatal">11 16 64 32 64 12 23 33 21 2023 14361511<br>(4891¡)</div>
+    </div>
+
+    <script>
+        const OFFSET_MS = (13 * 60 + 37) * 60 * 1000;
+
+        function updateClock() {
+            const now = new Date();
+            const fakeTime = new Date(now.getTime() + OFFSET_MS);
+
+            const seconds = fakeTime.getSeconds();
+            const mins = fakeTime.getMinutes();
+            const hours = fakeTime.getHours();
+
+            const secDeg = (seconds / 60) * 360;
+            const minDeg = (mins / 60) * 360 + (seconds / 60) * 6;
+            const hourDeg = (hours / 12) * 360 + (mins / 60) * 30;
+
+            document.getElementById('sec').style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+            document.getElementById('min').style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+            document.getElementById('hour').style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        }
+
+        const targetDate = new Date();
+        targetDate.setFullYear(targetDate.getFullYear() + 1);
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('timer').innerText = "ВРЕМЯ ИСТЕКЛО";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('timer').innerText = 
+                `${String(days).padStart(3, '0')}:${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        setInterval(updateClock, 1000);
+        setInterval(updateTimer, 1000);
+        updateClock();
+        updateTimer();
+    </script>
+</body>
+</html>
