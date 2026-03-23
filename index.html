@@ -18,30 +18,32 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start; 
+            justify-content: flex-start;
             min-height: 100vh;
             margin: 0;
             font-family: var(--font-main);
             padding: 20px;
             box-sizing: border-box;
+            overflow-x: hidden;
         }
 
+        /* --- ЧАСЫ --- */
         #clock-wrapper {
             position: relative;
-
             width: 70vmin; 
             height: 70vmin;
-            max-width: 400px; 
+            max-width: 400px;
             max-height: 400px;
-            margin: 40px auto; 
+            margin: 40px auto;
         }
 
         #clock-container {
             position: relative;
             width: 100%;
             height: 100%;
-            border: 8px solid var(--text-color);
+            border: 6px solid var(--text-color);
             border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
         }
 
         .hand {
@@ -54,94 +56,77 @@
             z-index: 10;
         }
 
-        .hour-hand { width: 1.5%; height: 25%; border-radius: 4px; }
-        .min-hand { width: 1%; height: 35%; border-radius: 4px; }
-        .sec-hand { width: 0.5%; height: 40%; background-color: #ccc; border-radius: 2px; }
+        .hour-hand { width: 1.8%; height: 25%; border-radius: 4px; }
+        .min-hand { width: 1.2%; height: 35%; border-radius: 4px; }
+        .sec-hand { width: 0.6%; height: 42%; background-color: #999; border-radius: 2px; }
 
         .center-dot {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 3%;
-            height: 3%;
+            width: 4%;
+            height: 4%;
             background-color: var(--text-color);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             z-index: 11;
         }
 
+        /* --- РИМСКИЕ ЦИФРЫ (СДВИГ +2) --- */
         .number {
             position: absolute;
             width: 10%;
             height: 10%;
-            font-size: 4vmin; 
+            font-size: 4.5vmin;
             display: flex;
             justify-content: center;
             align-items: center;
             font-weight: bold;
         }
 
-        @media (min-width: 768px) {
-            .number { font-size: 24px; }
-        }
+        @media (min-width: 768px) { .number { font-size: 22px; } }
 
-        
-        .n1 { top: 7%; right: 26%; }  
-        .n2 { top: 26%; right: 7%; }  
-        .n3 { top: 50%; right: 2%; transform: translateY(-50%); } 
-        .n4 { bottom: 26%; right: 7%; } 
-        .n5 { bottom: 7%; right: 26%; } 
-        .n6 { bottom: 2%; left: 50%; transform: translateX(-50%); } 
-        .n7 { bottom: 7%; left: 26%; }
-        .n8 { bottom: 26%; left: 7%; }
-        .n9 { top: 50%; left: 2%; transform: translateY(-50%); }
-        .n10 { top: 26%; left: 7%; }
-        .n11 { top: 7%; left: 26%; }
-        .n12 { top: 2%; left: 50%; transform: translateX(-50%); }
+        .n12 { top: 3%; left: 50%; transform: translateX(-50%); } /* II */
+        .n1 { top: 8%; right: 24%; }
+        .n2 { top: 24%; right: 8%; }
+        .n3 { top: 50%; right: 3%; transform: translateY(-50%); }
+        .n4 { bottom: 24%; right: 8%; }
+        .n5 { bottom: 8%; right: 24%; }
+        .n6 { bottom: 3%; left: 50%; transform: translateX(-50%); }
+        .n7 { bottom: 8%; left: 24%; }
+        .n8 { bottom: 24%; left: 8%; }
+        .n9 { top: 50%; left: 3%; transform: translateY(-50%); }
+        .n10 { top: 24%; left: 8%; }
+        .n11 { top: 8%; left: 24%; }
 
+        /* --- ТАЙМЕР И ДАТЫ --- */
         #timer-container {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
             width: 100%;
         }
 
-        #timer-label {
-            font-size: 14px;
-            color: #aaa;
-            margin-bottom: 5px;
-        }
+        #timer-label { font-size: 12px; color: #666; margin-bottom: 8px; letter-spacing: 3px; }
+        #timer { font-size: 7vmin; letter-spacing: 2px; font-weight: bold; }
 
-        #timer {
-            font-size: 6vmin; 
-            letter-spacing: 1px;
-            white-space: nowrap; 
-        }
-
-        @media (min-width: 768px) {
-            #timer { font-size: 32px; letter-spacing: 2px; }
-        }
+        @media (min-width: 768px) { #timer { font-size: 36px; } }
 
         .data-table {
-            border-top: 1px solid #333;
-            padding-top: 20px;
+            border-top: 1px solid #222;
+            padding-top: 25px;
             text-align: center;
             width: 100%;
-            max-width: 600px;
+            max-width: 500px;
         }
 
         .date-row {
             margin: 15px 0;
-            font-size: 3.5vmin; 
-            color: #ccc;
-            line-height: 1.4;
-            word-wrap: break-word; 
+            font-size: 14px;
+            color: #777;
+            letter-spacing: 1px;
         }
 
-        @media (min-width: 768px) {
-            .date-row { font-size: 16px; }
-        }
-
-        .fatal { color: var(--fatal-color); font-weight: bold; }
+        .fatal { color: var(--fatal-color); text-shadow: 0 0 5px rgba(128, 0, 0, 0.5); }
 
     </style>
 </head>
@@ -176,11 +161,15 @@
 
     <div class="data-table">
         <div class="date-row">21 45 36 32 64 12 23 33 21 2026</div>
-        <div class="date-row fatal">11 16 64 32 64 12 23 33 21 2023 14361511<br>(4891¡)</div>
+        <div class="date-row fatal">11 16 64 32 64 12 23 33 21 2023 14361511 (РАКОВОЕ)</div>
     </div>
 
     <script>
+        // Часовой пояс (смещение на 13:37 от UTC)
         const OFFSET_MS = (13 * 60 + 37) * 60 * 1000;
+
+        // ЦЕЛЕВАЯ ДАТА: 5 июня 2026 года (Месяцы в JS начинаются с 0, поэтому 5 — это Июнь)
+        const targetDate = new Date(2026, 5, 5, 0, 0, 0).getTime();
 
         function updateClock() {
             const now = new Date();
@@ -199,15 +188,12 @@
             document.getElementById('hour').style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
         }
 
-        const targetDate = new Date();
-        targetDate.setFullYear(targetDate.getFullYear() + 1);
-
         function updateTimer() {
             const now = new Date().getTime();
             const diff = targetDate - now;
 
             if (diff <= 0) {
-                document.getElementById('timer').innerText = "ВРЕМЯ ИСТЕКЛО";
+                document.getElementById('timer').innerText = "000:00:00:00";
                 return;
             }
 
